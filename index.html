@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kasir Apotek &amp; Farmasi Pro</title>
+  <style>
+    :root {
+      --med-primary: #0D9488;
+      --med-dark: #0F766E;
+      --med-deep: #115E59;
+      --med-soft: #CCFBF1;
+      --med-mint: #F0FDFA;
+      --med-emerald: #10B981;
+      --med-blue: #0284C7;
+      --med-blue-soft: #E0F2FE;
+      --med-coral: #E11D48;
+      --med-coral-soft: #FFE4E6;
+      --med-amber: #D97706;
+      --med-amber-soft: #FEF3C7;
+      --bg-surface: #F1F5F9;
+      --card-bg: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-line: #CBD5E1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      padding-bottom: 138px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--med-deep) 0%, var(--med-primary) 70%, var(--med-emerald) 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 3px solid #99F6E4;
+      box-shadow: 0 3px 14px rgba(13, 148, 136, 0.25);
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .store-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--med-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: #CCFBF1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #A7F3D0;
+      display: inline-block;
+    }
+
+    .bt-status-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bt-status-btn.connected {
+      background: #FFFFFF;
+      color: var(--med-deep);
+    }
+
+    .container {
+      padding: 12px 14px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .search-bar {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      color: var(--text-main);
+      padding: 12px 14px 12px 38px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--med-primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+    }
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--med-primary);
+      color: #FFFFFF;
+      border-color: var(--med-primary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .prod-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-line);
+      border-top: 4px solid var(--med-primary);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .prod-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--med-soft);
+      color: var(--med-deep);
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    .prod-badge.keras { background: var(--med-coral-soft); color: var(--med-coral); }
+    .prod-badge.alkes { background: var(--med-blue-soft); color: var(--med-blue); }
+
+    .prod-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 4px 0;
+      line-height: 1.3;
+    }
+
+    .prod-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .exp-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #F1F5F9;
+      color: var(--text-muted);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .exp-tag.near {
+      background: var(--med-amber-soft);
+      color: var(--med-amber);
+    }
+
+    .exp-tag.expired {
+      background: var(--med-coral-soft);
+      color: var(--med-coral);
+    }
+
+    .prod-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--med-dark);
+      margin-bottom: 8px;
+    }
+
+    .prod-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stock-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stock-tag.low { color: var(--med-coral); }
+
+    .btn-add-cart {
+      background: var(--med-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-add-cart:disabled {
+      background: #CBD5E1;
+      color: #64748B;
+      cursor: not-allowed;
+    }
+
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 126px;
+      left: 12px;
+      right: 12px;
+      max-width: 756px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--med-deep), var(--med-primary));
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.35);
+      z-index: 55;
+      cursor: pointer;
+    }
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0 0 12px 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--med-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 10px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-line);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--med-primary); }
+
+    .btn-med {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-teal { background: var(--med-primary); color: #FFFFFF; }
+    .btn-emerald { background: var(--med-emerald); color: #FFFFFF; }
+    .btn-blue { background: var(--med-blue); color: #FFFFFF; }
+    .btn-amber { background: var(--med-amber); color: #FFFFFF; }
+    .btn-coral { background: var(--med-coral); color: #FFFFFF; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+    .kpi-val { font-size: 1.06rem; font-weight: 800; margin-top: 4px; }
+
+    .ad-slot-card {
+      background: var(--med-mint);
+      border: 1.5px dashed var(--med-primary);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .ad-tag {
+      display: inline-block;
+      background: var(--med-deep);
+      color: #FFFFFF;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .ad-box-inner {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 2px solid var(--med-primary);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .receipt-paper {
+      background: #F8FAFC;
+      border: 1px solid var(--border-line);
+      color: #0F172A;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      padding: 14px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 58px;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 2px solid var(--med-primary);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 0;
+      z-index: 60;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .nav-btn.active { color: var(--med-primary); }
+    .nav-icon { font-size: 1.15rem; }
+
+    .fixed-ad-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--med-deep);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      z-index: 110;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-row">
+      <div class="store-brand">
+        <div class="brand-icon">⚕️</div>
+        <div>
+          <h1 class="brand-title" id="headerStoreName">APOTEK SEHAT MANDIRI</h1>
+          <div class="brand-sub">
+            <span class="status-dot" id="netDot"></span>
+            <span id="netStatusText">Mode Offline Siap</span>
+          </div>
+        </div>
+      </div>
+      <button class="bt-status-btn" id="btBtn" onclick="connectBluetoothPrinter()">
+        🖨️ <span id="btLabel">Printer BT</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="toast" id="toast">Notifikasi</div>
+
+  <!-- TAB 1: KASIR APOTEK -->
+  <div id="tab-kasir">
+    <div class="container">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari nama obat, zat aktif, batch, atau alkes..." oninput="renderCatalog()" />
+      </div>
+
+      <div class="cat-pills">
+        <button class="cat-btn active" onclick="filterCatalog('Semua', this)">Semua</button>
+        <button class="cat-btn" onclick="filterCatalog('Obat Bebas', this)">💊 Obat Bebas</button>
+        <button class="cat-btn" onclick="filterCatalog('Obat Keras / Resep', this)">🩺 Obat Keras / Resep</button>
+        <button class="cat-btn" onclick="filterCatalog('Vitamin & Suplemen', this)">🌿 Vitamin &amp; Herbal</button>
+        <button class="cat-btn" onclick="filterCatalog('Alat Kesehatan', this)">🩹 Alat Kesehatan</button>
+      </div>
+
+      <!-- Slot Iklan Inline #1 -->
+      <div class="ad-slot-card" id="ad-kasir-top">
+        <span class="ad-tag">IKLAN SPONSOR</span>
+        <div class="ad-box-inner" id="amazon-ad-kasir-top">
+          <!-- Tempelkan kode iklan Amazon Publisher Services / AdMob Banner di sini -->
+          Slot Iklan Atas Kasir Apotek (320×50 / Responsif)
+        </div>
+      </div>
+
+      <div class="product-grid" id="catalogGrid"></div>
+    </div>
+
+    <div class="floating-cart-bar hidden" id="floatingCart" onclick="openCartModal()">
+      <div>
+        <div style="font-size:0.76rem; opacity:0.92;" id="cartSummaryCount">0 Item Obat</div>
+        <div style="font-size:1.05rem; font-weight:800;" id="cartSummaryTotal">Rp 0</div>
+      </div>
+      <div style="background:#FFFFFF; color:var(--med-deep); padding:8px 14px; border-radius:10px; font-weight:800; font-size:0.86rem;">
+        Checkout &rarr;
+      </div>
+    </div>
+  </div>
+  <!-- TAB 2: MANAJEMEN OBAT & STOK FARMASI -->
+  <div id="tab-produk" class="hidden">
+    <div class="container">
+      <div class="panel-card">
+        <h3 class="panel-title" id="formProductTitle">➕ Tambah Obat / Alkes Baru</h3>
+        <input type="hidden" id="editProdId" value="" />
+
+        <div class="form-group">
+          <label>Nama Obat / Alat Kesehatan *</label>
+          <input type="text" id="prodName" class="form-control" placeholder="Contoh: Paracetamol 500mg (Strip 10 Tab)" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Golongan / Kategori *</label>
+            <select id="prodCat" class="form-control">
+              <option value="Obat Bebas">Obat Bebas</option>
+              <option value="Obat Keras / Resep">Obat Keras / Resep</option>
+              <option value="Vitamin & Suplemen">Vitamin &amp; Suplemen</option>
+              <option value="Alat Kesehatan">Alat Kesehatan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Satuan Jual *</label>
+            <select id="prodUnit" class="form-control">
+              <option value="Strip">Strip</option>
+              <option value="Botol">Botol</option>
+              <option value="Box">Box</option>
+              <option value="Tube">Tube</option>
+              <option value="Pcs">Pcs / Unit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Stok Tersedia *</label>
+            <input type="number" id="prodStock" class="form-control" value="20" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Kedaluwarsa (Exp) *</label>
+            <input type="date" id="prodExp" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Harga Modal / HNA (Rp) *</label>
+            <input type="number" id="prodCost" class="form-control" placeholder="4500" />
+          </div>
+          <div class="form-group">
+            <label>Harga Jual Apotek / HJA (Rp) *</label>
+            <input type="number" id="prodPrice" class="form-control" placeholder="7000" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nomor Batch (Opsional)</label>
+            <input type="text" id="prodBatch" class="form-control" placeholder="BTH-2026A" />
+          </div>
+          <div class="form-group">
+            <label>Aturan Pakai / Dosis Default</label>
+            <input type="text" id="prodDosage" class="form-control" placeholder="3 x 1 sesudah makan" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <button class="btn-med btn-teal" onclick="saveProduct()">💾 Simpan Data Obat</button>
+          <button class="btn-med btn-coral hidden" id="btnCancelEdit" onclick="resetProductForm()" style="width:40%;">Batal</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">💊 Daftar Stok, Batch &amp; Kedaluwarsa</h3>
+        <div id="manageProductList"></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB 3: LAPORAN KEUANGAN, LABA RUGI & EXPORT/IMPORT -->
+  <div id="tab-laporan" class="hidden">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-box" style="border-left: 4px solid var(--med-primary);">
+          <div class="kpi-label">Total Omzet Penjualan</div>
+          <div class="kpi-val" style="color: var(--med-deep);" id="kpiOmzet">Rp 0</div>
+        </div>
+        <div class="kpi-box" style="border-left: 4px solid var(--med-emerald);">
+          <div class="kpi-label">Laba Bersih Apotek</div>
+          <div class="kpi-val" style="color: var(--med-emerald);" id="kpiProfit">Rp 0</div>
+        </div>
+        <div class="kpi-box" style="border-left: 4px solid var(--med-amber);">
+          <div class="kpi-label">Total Modal Terjual</div>
+          <div class="kpi-val" style="color: var(--med-amber);" id="kpiModalSold">Rp 0</div>
+        </div>
+        <div class="kpi-box" style="border-left: 4px solid var(--med-blue);">
+          <div class="kpi-label">Nilai Aset Stok Obat</div>
+          <div class="kpi-val" style="color: var(--med-blue);" id="kpiAssetStock">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">📊 Export &amp; Import Laporan Apotek</h3>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <button class="btn-med btn-teal" onclick="exportSalesCSV()">📥 Export Excel (CSV)</button>
+          <button class="btn-med btn-blue" onclick="exportBackupJSON()">💾 Backup Data (JSON)</button>
+        </div>
+        <div class="form-grid">
+          <label class="btn-med btn-amber" style="cursor:pointer;">
+            📤 Import Data (JSON)
+            <input type="file" id="importJsonFile" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+          </label>
+          <button class="btn-med btn-coral" onclick="clearAllHistory()">🗑️ Reset Riwayat</button>
+        </div>
+      </div>
+
+      <!-- Slot Iklan Inline #2 -->
+      <div class="ad-slot-card" id="ad-laporan-mid">
+        <span class="ad-tag">IKLAN SPONSOR</span>
+        <div class="ad-box-inner" id="amazon-ad-laporan-mid">
+          <!-- Tempelkan kode iklan Amazon Publisher Services / AdMob di sini -->
+          Slot Iklan Laporan Apotek (320×50 / Responsif)
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">🧾 Riwayat Penjualan &amp; Etiket Struk</h3>
+        <div id="salesHistoryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: PENGATURAN APOTEK & INFORMASI PENGEMBANG -->
+  <div id="tab-pengembang" class="hidden">
+    <div class="container">
+      <div class="panel-card">
+        <h3 class="panel-title">🏥 Identitas Apotek &amp; SIA/SIPA</h3>
+        <div class="form-group">
+          <label>Nama Apotek / Klinik</label>
+          <input type="text" id="cfgStoreName" class="form-control" placeholder="APOTEK SEHAT MANDIRI" />
+        </div>
+        <div class="form-group">
+          <label>Alamat Apotek</label>
+          <input type="text" id="cfgStoreAddr" class="form-control" placeholder="Jl. Kesehatan No. 45, Bekasi" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>No. SIA / Apoteker Penanggung Jawab</label>
+            <input type="text" id="cfgStoreSia" class="form-control" placeholder="SIA: 449/128/Dinkes" />
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp Apotek</label>
+            <input type="text" id="cfgStoreWa" class="form-control" placeholder="089602682476" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Catatan Kaki Struk</label>
+          <input type="text" id="cfgStoreFooter" class="form-control" placeholder="Semoga lekas sembuh. Simpan obat di tempat sejuk." />
+        </div>
+        <button class="btn-med btn-teal" onclick="saveStoreSettings()">✅ Simpan Profil Apotek</button>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">👨‍💻 Informasi Pengembang</h3>
+        <div style="font-size:0.86rem; line-height:1.65; color:var(--text-muted);">
+          <div><strong style="color:var(--text-main);">Nama Aplikasi:</strong> Kasir Apotek &amp; Farmasi Pro</div>
+          <div><strong style="color:var(--text-main);">Versi Aplikasi:</strong> v1.0.0 (Offline &amp; Online Ready)</div>
+          <div><strong style="color:var(--text-main);">Pengembang:</strong> Amanda Studio Digital</div>
+          <div><strong style="color:var(--text-main);">Situs Resmi:</strong> apkandroid.web.id</div>
+          <div><strong style="color:var(--text-main);">Kontak Dukungan:</strong> support@apkandroid.web.id</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">🔒 Kebijakan Privasi &amp; Kepatuhan Data</h3>
+        <p style="font-size:0.84rem; line-height:1.6; color:var(--text-muted); margin-top:0;">
+          Seluruh data inventaris obat, nomor batch, tanggal kedaluwarsa, modal, dan catatan penjualan disimpan secara lokal di memori perangkat Anda (<em>Offline Storage</em>) dan dapat dicadangkan kapan saja melalui fitur Export CSV/JSON. Pengembang tidak mengumpulkan data pasien maupun transaksi ke server eksternal.
+        </p>
+        <p style="font-size:0.84rem; line-height:1.6; color:var(--text-muted); margin-bottom:0;">
+          <strong>Layanan Iklan:</strong> Aplikasi ini mendukung layanan periklanan <strong>Google AdMob</strong> dan <strong>Amazon Publisher Services</strong> saat perangkat terhubung ke internet guna mendukung pemeliharaan fitur gratis.
+        </p>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL KERANJANG & CHECKOUT -->
+  <div class="modal-overlay hidden" id="cartModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--med-deep);">🛒 Keranjang Obat &amp; Pembayaran</h3>
+        <button onclick="closeCartModal()" style="background:none; border:none; color:var(--text-main); font-size:1.3rem; cursor:pointer;">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" style="margin-bottom:12px;"></div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Pasien / Pembeli</label>
+          <input type="text" id="custName" class="form-control" placeholder="Pasien Umum" />
+        </div>
+        <div class="form-group">
+          <label>No. WA Pasien (628...)</label>
+          <input type="tel" id="custWa" class="form-control" placeholder="08123456789" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Catatan Dokter / No. Resep (Opsional)</label>
+        <input type="text" id="rxNote" class="form-control" placeholder="Tanpa Resep / Dr. Andi - R/012" />
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Metode Bayar</label>
+          <select id="payMethod" class="form-control">
+            <option value="Tunai">💵 Tunai (Cash)</option>
+            <option value="QRIS">📱 QRIS</option>
+            <option value="Transfer Bank">🏦 Transfer Bank</option>
+            <option value="Kartu Debit">💳 Kartu Debit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Diskon (Rp)</label>
+          <input type="number" id="payDiscount" class="form-control" value="0" oninput="updateCheckoutCalc()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Uang Diterima (Rp)</label>
+        <input type="number" id="payReceived" class="form-control" oninput="updateCheckoutCalc()" />
+      </div>
+
+      <div style="background:var(--med-mint); border:1px solid var(--med-soft); padding:12px; border-radius:10px; margin-bottom:12px; font-size:0.88rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span style="color:var(--text-muted);">Total Tagihan:</span>
+          <strong style="color:var(--med-deep); font-size:1.05rem;" id="checkoutFinalTotal">Rp 0</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--text-muted);">Kembalian:</span>
+          <strong style="color:var(--med-blue);" id="checkoutChange">Rp 0</strong>
+        </div>
+      </div>
+
+      <button class="btn-med btn-teal" onclick="processTransaction()">✅ Selesaikan Transaksi &amp; Cetak Nota</button>
+    </div>
+  </div>
+
+  <!-- MODAL PRATINJAU STRUK BLUETOOTH & WA -->
+  <div class="modal-overlay hidden" id="receiptModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--med-deep);">🧾 Nota &amp; Aturan Pakai Obat</h3>
+        <button onclick="closeReceiptModal()" style="background:none; border:none; color:var(--text-main); font-size:1.3rem; cursor:pointer;">✕</button>
+      </div>
+
+      <div class="receipt-paper" id="receiptPreviewText"></div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-med btn-teal" onclick="printBluetoothThermal()">🖨️ Cetak Printer Bluetooth (58mm)</button>
+        <button class="btn-med btn-emerald" onclick="sendReceiptWhatsApp()">💬 Kirim Nota &amp; Dosis via WhatsApp</button>
+        <button class="btn-med btn-blue" onclick="window.print()">📄 Cetak PDF / Printer Sistem</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('kasir', this)">
+      <span class="nav-icon">🩺</span>
+      <span>Kasir</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('produk', this)">
+      <span class="nav-icon">💊</span>
+      <span>Stok Obat</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('laporan', this)">
+      <span class="nav-icon">📊</span>
+      <span>Laba Rugi</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('pengembang', this)">
+      <span class="nav-icon">🏥</span>
+      <span>Pengembang</span>
+    </button>
+  </nav>
+
+  <div class="fixed-ad-footer">
+    <div id="amazon-ad-banner-bottom" style="width:100%; text-align:center;">
+      <span class="ad-tag" style="margin-bottom:0; margin-right:6px;">IKLAN</span> Ruang Banner Bawah (320×50)
+    </div>
+  </div>
+
+  <script>
+    const defaultStoreConfig = {
+      name: "APOTEK SEHAT MANDIRI",
+      addr: "Jl. Kesehatan Raya No. 45",
+      sia: "SIA: 449/128/Dinkes-2026",
+      wa: "089602682476",
+      footer: "Semoga lekas sembuh. Simpan obat di tempat sejuk & kering."
+    };
+
+    const defaultProducts = [
+      { id: 201, name: "Paracetamol 500mg (10 Tablet)", cat: "Obat Bebas", unit: "Strip", cost: 3500, price: 6000, stock: 45, exp: "2028-06-30", batch: "PCT-2601", dosage: "3 x 1 tablet sesudah makan bila demam/nyeri" },
+      { id: 202, name: "Amoxicillin 500mg Kaplet", cat: "Obat Keras / Resep", unit: "Strip", cost: 6500, price: 11000, stock: 30, exp: "2027-11-15", batch: "AMX-882", dosage: "3 x 1 kaplet sesudah makan (Habiskan)" },
+      { id: 203, name: "Antasida Doen Tablet Kunyah", cat: "Obat Bebas", unit: "Strip", cost: 3000, price: 5500, stock: 38, exp: "2028-02-20", batch: "ANT-104", dosage: "3 x 1-2 tablet dikunyah 1 jam sebelum makan" },
+      { id: 204, name: "Cetirizine 10mg (Alergi)", cat: "Obat Keras / Resep", unit: "Strip", cost: 4800, price: 8500, stock: 25, exp: "2027-09-10", batch: "CTZ-409", dosage: "1 x 1 tablet malam hari sebelum tidur" },
+      { id: 205, name: "Vitamin C 500mg + Zinc", cat: "Vitamin & Suplemen", unit: "Strip", cost: 11000, price: 16500, stock: 40, exp: "2028-08-01", batch: "VTC-772", dosage: "1 x 1 kaplet pagi hari sesudah makan" },
+      { id: 206, name: "Sirup Obat Batuk Hitam (OBH) 100ml", cat: "Obat Bebas", unit: "Botol", cost: 12500, price: 18000, stock: 18, exp: "2027-05-12", batch: "OBH-331", dosage: "3 x 1 sendok takar (15 ml) sesudah makan" },
+      { id: 207, name: "Salep Kulit Antijamur 10g", cat: "Obat Bebas", unit: "Tube", cost: 9500, price: 15000, stock: 22, exp: "2027-12-30", batch: "SLP-519", dosage: "Oleskan tipis 2-3 kali sehari pada area bersih" },
+      { id: 208, name: "Masker Medis 3 Ply (Isi 50 Pcs)", cat: "Alat Kesehatan", unit: "Box", cost: 18000, price: 28000, stock: 15, exp: "2029-01-01", batch: "MSK-901", dosage: "Ganti masker setiap 4 jam pemakaian" },
+      { id: 209, name: "Termometer Digital Klinis", cat: "Alat Kesehatan", unit: "Pcs", cost: 24000, price: 38000, stock: 12, exp: "2030-12-31", batch: "TRM-202", dosage: "Bersihkan ujung sensor dengan alkohol setelah pakai" },
+      { id: 210, name: "Plester Luka Tahan Air (10 Lembar)", cat: "Alat Kesehatan", unit: "Box", cost: 5000, price: 9000, stock: 32, exp: "2028-10-15", batch: "PLS-614", dosage: "Tempelkan pada luka yang sudah dibersihkan" }
+    ];
+
+    let storeConfig = JSON.parse(localStorage.getItem("apt_pos_config")) || defaultStoreConfig;
+    let products = JSON.parse(localStorage.getItem("apt_pos_products")) || defaultProducts;
+    let salesHistory = JSON.parse(localStorage.getItem("apt_pos_sales")) || [];
+    let cart = [];
+    let activeCategory = "Semua";
+    let lastReceiptData = null;
+    function formatRp(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2200);
+    }
+
+    function checkExpiryStatus(expDateStr) {
+      if (!expDateStr) return { label: "Exp: -", cls: "", isExpired: false };
+      const now = new Date();
+      const exp = new Date(expDateStr + "T23:59:59");
+      const diffDays = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 0) {
+        return { label: `⚠️ KADALUARSA (${expDateStr})`, cls: "expired", isExpired: true };
+      } else if (diffDays <= 90) {
+        return { label: `⏳ Exp Segera: ${expDateStr}`, cls: "near", isExpired: false };
+      }
+      return { label: `Exp: ${expDateStr}`, cls: "", isExpired: false };
+    }
+
+    function updateNetworkBadge() {
+      const dot = document.getElementById("netDot");
+      const txt = document.getElementById("netStatusText");
+      if (navigator.onLine) {
+        dot.style.background = "#38BDF8";
+        txt.textContent = "Online • Sinkronisasi & Iklan Aktif";
+      } else {
+        dot.style.background = "#A7F3D0";
+        txt.textContent = "Offline • Database Apotek Aman";
+      }
+    }
+
+    window.addEventListener("online", updateNetworkBadge);
+    window.addEventListener("offline", updateNetworkBadge);
+    function filterCatalog(cat, btnEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("catalogGrid");
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "Semua" || p.cat === activeCategory;
+        const matchQuery = !query ||
+          p.name.toLowerCase().includes(query) ||
+          (p.batch && p.batch.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">Obat atau nomor batch tidak ditemukan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const badgeClass = p.cat.includes("Keras") ? "keras" : (p.cat.includes("Alat") ? "alkes" : "");
+        const expInfo = checkExpiryStatus(p.exp);
+        const isOut = p.stock <= 0 || expInfo.isExpired;
+        const lowClass = p.stock <= 5 ? "low" : "";
+
+        return `
+          <div class="prod-card">
+            <div>
+              <span class="prod-badge ${badgeClass}">${p.cat}</span>
+              <h4 class="prod-name">${p.name}</h4>
+              <div class="prod-meta">Satuan: <strong>${p.unit}</strong> ${p.batch ? "• Batch: " + p.batch : ""}</div>
+              <div class="exp-tag ${expInfo.cls}">${expInfo.label}</div>
+            </div>
+            <div>
+              <div class="prod-price">${formatRp(p.price)}</div>
+              <div class="prod-footer">
+                <span class="stock-tag ${lowClass}">${p.stock <= 0 ? "Habis" : "Stok: " + p.stock}</span>
+                <button class="btn-add-cart" ${isOut ? "disabled" : ""} onclick="addToCart(${p.id})">
+                  ${expInfo.isExpired ? "Exp" : "+ Pilih"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+
+      const expInfo = checkExpiryStatus(prod.exp);
+      if (expInfo.isExpired) {
+        showToast("⚠️ Obat sudah kedaluwarsa, tidak dapat dijual!");
+        return;
+      }
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast("Stok obat maksimal tercapai!");
+          return;
+        }
+        existing.qty++;
+      } else {
+        cart.push({
+          id: prod.id,
+          name: prod.name,
+          unit: prod.unit,
+          cost: prod.cost,
+          price: prod.price,
+          batch: prod.batch || "",
+          exp: prod.exp || "",
+          dosage: prod.dosage || "",
+          qty: 1
+        });
+      }
+
+      updateFloatingCart();
+      showToast(`+ ${prod.name}`);
+    }
+
+    function updateFloatingCart() {
+      const bar = document.getElementById("floatingCart");
+      if (cart.length === 0) {
+        bar.classList.add("hidden");
+        return;
+      }
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      document.getElementById("cartSummaryCount").textContent = `${totalQty} Item Obat di Keranjang`;
+      document.getElementById("cartSummaryTotal").textContent = formatRp(totalPrice);
+      bar.classList.remove("hidden");
+    }
+
+    function openCartModal() {
+      if (cart.length === 0) return;
+      renderCartItems();
+      document.getElementById("payDiscount").value = "0";
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      document.getElementById("payReceived").value = subtotal;
+      updateCheckoutCalc();
+      document.getElementById("cartModal").classList.remove("hidden");
+    }
+
+    function closeCartModal() {
+      document.getElementById("cartModal").classList.add("hidden");
+    }
+
+    function changeCartQty(index, delta) {
+      const item = cart[index];
+      const prod = products.find(p => p.id === item.id);
+      const nextQty = item.qty + delta;
+
+      if (nextQty <= 0) {
+        cart.splice(index, 1);
+      } else if (prod && nextQty > prod.stock) {
+        showToast("Melebihi stok obat tersedia!");
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+
+      updateFloatingCart();
+      if (cart.length === 0) {
+        closeCartModal();
+      } else {
+        renderCartItems();
+        updateCheckoutCalc();
+      }
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById("cartItemsContainer");
+      container.innerHTML = cart.map((item, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#F8FAFC; padding:10px; border-radius:10px; margin-bottom:8px; border:1px solid var(--border-line);">
+          <div style="flex:1; padding-right:8px;">
+            <div style="font-size:0.86rem; font-weight:800; color:var(--text-main);">${item.name}</div>
+            <div style="font-size:0.76rem; color:var(--med-dark);">${formatRp(item.price)} × ${item.qty} ${item.unit}</div>
+            ${item.dosage ? `<div style="font-size:0.7rem; color:var(--text-muted);">Aturan: ${item.dosage}</div>` : ""}
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button onclick="changeCartQty(${idx}, -1)" style="width:28px; height:28px; border-radius:8px; border:1px solid var(--border-line); background:#FFFFFF; font-weight:800; cursor:pointer;">-</button>
+            <span style="font-weight:800; min-width:18px; text-align:center;">${item.qty}</span>
+            <button onclick="changeCartQty(${idx}, 1)" style="width:28px; height:28px; border-radius:8px; border:none; background:var(--med-primary); color:#FFFFFF; font-weight:800; cursor:pointer;">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCheckoutCalc() {
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const discount = Math.max(0, Number(document.getElementById("payDiscount").value) || 0);
+      const finalTotal = Math.max(0, subtotal - discount);
+      const received = Number(document.getElementById("payReceived").value) || 0;
+      const change = Math.max(0, received - finalTotal);
+
+      document.getElementById("checkoutFinalTotal").textContent = formatRp(finalTotal);
+      document.getElementById("checkoutChange").textContent = formatRp(change);
+    }
+    function processTransaction() {
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const totalCost = cart.reduce((sum, i) => sum + (i.cost * i.qty), 0);
+      const discount = Math.max(0, Number(document.getElementById("payDiscount").value) || 0);
+      const finalTotal = Math.max(0, subtotal - discount);
+      const received = Number(document.getElementById("payReceived").value) || 0;
+
+      if (received < finalTotal) {
+        showToast("Nominal uang diterima kurang!");
+        return;
+      }
+
+      const change = received - finalTotal;
+      const profit = finalTotal - totalCost;
+      const custName = document.getElementById("custName").value.trim() || "Pasien Umum";
+      const custWa = document.getElementById("custWa").value.trim();
+      const rxNote = document.getElementById("rxNote").value.trim() || "Tanpa Resep";
+      const payMethod = document.getElementById("payMethod").value;
+
+      cart.forEach(cItem => {
+        const prod = products.find(p => p.id === cItem.id);
+        if (prod) {
+          prod.stock = Math.max(0, prod.stock - cItem.qty);
+        }
+      });
+      localStorage.setItem("apt_pos_products", JSON.stringify(products));
+
+      const now = new Date();
+      const invoiceNo = "APT-" + now.getFullYear().toString().slice(-2) +
+        String(now.getMonth() + 1).padStart(2, "0") +
+        String(now.getDate()).padStart(2, "0") + "-" +
+        String(Math.floor(1000 + Math.random() * 9000));
+
+      const trxRecord = {
+        invoice: invoiceNo,
+        date: now.toLocaleString("id-ID"),
+        customer: custName,
+        custWa: custWa,
+        rxNote: rxNote,
+        method: payMethod,
+        items: JSON.parse(JSON.stringify(cart)),
+        subtotal: subtotal,
+        discount: discount,
+        total: finalTotal,
+        cost: totalCost,
+        profit: profit,
+        received: received,
+        change: change
+      };
+
+      salesHistory.unshift(trxRecord);
+      localStorage.setItem("apt_pos_sales", JSON.stringify(salesHistory));
+      lastReceiptData = trxRecord;
+
+      cart = [];
+      updateFloatingCart();
+      closeCartModal();
+      renderCatalog();
+      renderManageProducts();
+      renderReports();
+      openReceiptModal(trxRecord);
+    }
+    function buildReceiptText(trx) {
+      const line = "--------------------------------";
+      let text = `${storeConfig.name.toUpperCase()}\n`;
+      text += `${storeConfig.addr}\n`;
+      if (storeConfig.sia) text += `${storeConfig.sia}\n`;
+      text += `WA: ${storeConfig.wa}\n`;
+      text += `${line}\n`;
+      text += `No Nota : ${trx.invoice}\n`;
+      text += `Tanggal : ${trx.date}\n`;
+      text += `Pasien  : ${trx.customer}\n`;
+      text += `Resep   : ${trx.rxNote}\n`;
+      text += `Bayar   : ${trx.method}\n`;
+      text += `${line}\n`;
+
+      trx.items.forEach(item => {
+        text += `${item.name}\n`;
+        if (item.batch || item.exp) {
+          text += `  Batch:${item.batch || "-"} | Exp:${item.exp || "-"}\n`;
+        }
+        if (item.dosage) {
+          text += `  Dosis: ${item.dosage}\n`;
+        }
+        text += `  ${item.qty} ${item.unit} x ${formatRp(item.price)} = ${formatRp(item.qty * item.price)}\n`;
+      });
+
+      text += `${line}\n`;
+      text += `Subtotal : ${formatRp(trx.subtotal)}\n`;
+      if (trx.discount > 0) {
+        text += `Diskon   : -${formatRp(trx.discount)}\n`;
+      }
+      text += `TOTAL    : ${formatRp(trx.total)}\n`;
+      text += `Dibayar  : ${formatRp(trx.received)}\n`;
+      text += `Kembali  : ${formatRp(trx.change)}\n`;
+      text += `${line}\n`;
+      text += `${storeConfig.footer}\n`;
+      return text;
+    }
+
+    function openReceiptModal(trx) {
+      lastReceiptData = trx;
+      document.getElementById("receiptPreviewText").textContent = buildReceiptText(trx);
+      document.getElementById("receiptModal").classList.remove("hidden");
+    }
+
+    function closeReceiptModal() {
+      document.getElementById("receiptModal").classList.add("hidden");
+      triggerInterstitialAd();
+    }
+
+    function sendReceiptWhatsApp() {
+      if (!lastReceiptData) return;
+      const rawText = buildReceiptText(lastReceiptData);
+      const waMessage = encodeURIComponent("```" + rawText + "```");
+
+      let phone = (lastReceiptData.custWa || "").replace(/[^0-9]/g, "");
+      if (phone.startsWith("0")) {
+        phone = "62" + phone.slice(1);
+      }
+
+      const waUrl = phone
+        ? `https://wa.me{phone}?text=${waMessage}`
+        : `https://wa.me{waMessage}`;
+
+      window.open(waUrl, "_blank");
+    }
+    let btDevice = null;
+    let btCharacteristic = null;
+
+    async function connectBluetoothPrinter() {
+      if (!navigator.bluetooth) {
+        showToast("Perangkat/WebView belum mendukung Web Bluetooth.");
+        return;
+      }
+
+      try {
+        showToast("Mencari printer Bluetooth...");
+        btDevice = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true,
+          optionalServices: [
+            "000018f0-0000-1000-8000-00805f9b34fb",
+            "0000ff00-0000-1000-8000-00805f9b34fb",
+            "49535343-fe7d-4ae5-8fa9-9fafd205e455"
+          ]
+        });
+
+        const server = await btDevice.gatt.connect();
+        const services = await server.getPrimaryServices();
+
+        for (const service of services) {
+          const chars = await service.getCharacteristics();
+          for (const char of chars) {
+            if (char.properties.write || char.properties.writeWithoutResponse) {
+              btCharacteristic = char;
+              break;
+            }
+          }
+          if (btCharacteristic) break;
+        }
+
+        if (btCharacteristic) {
+          document.getElementById("btBtn").classList.add("connected");
+          document.getElementById("btLabel").textContent = btDevice.name || "BT Terhubung";
+          showToast("✅ Printer Bluetooth Terhubung!");
+        } else {
+          showToast("Karakteristik cetak tidak ditemukan.");
+        }
+      } catch (err) {
+        showToast("Koneksi printer dibatalkan.");
+      }
+    }
+
+    async function printBluetoothThermal() {
+      if (!lastReceiptData) return;
+
+      if (!btCharacteristic) {
+        await connectBluetoothPrinter();
+        if (!btCharacteristic) return;
+      }
+
+      try {
+        showToast("🖨️ Mencetak nota apotek...");
+        const encoder = new TextEncoder();
+        const initCmd = new Uint8Array([0x1B, 0x40]);
+        const feedCmd = new Uint8Array([0x0A, 0x0A, 0x0A, 0x1D, 0x56, 0x00]);
+        const receiptBytes = encoder.encode(buildReceiptText(lastReceiptData));
+
+        await btCharacteristic.writeValue(initCmd);
+
+        const chunkSize = 100;
+        for (let i = 0; i < receiptBytes.length; i += chunkSize) {
+          const chunk = receiptBytes.slice(i, i + chunkSize);
+          await btCharacteristic.writeValue(chunk);
+          await new Promise(res => setTimeout(res, 40));
+        }
+
+        await btCharacteristic.writeValue(feedCmd);
+        showToast("✅ Nota berhasil dicetak!");
+      } catch (err) {
+        btCharacteristic = null;
+        document.getElementById("btBtn").classList.remove("connected");
+        document.getElementById("btLabel").textContent = "Printer BT";
+        showToast("Koneksi printer terputus, silakan sambungkan ulang.");
+      }
+    }
+    function saveProduct() {
+      const editId = document.getElementById("editProdId").value;
+      const name = document.getElementById("prodName").value.trim();
+      const cat = document.getElementById("prodCat").value;
+      const unit = document.getElementById("prodUnit").value;
+      const stock = Math.max(0, parseInt(document.getElementById("prodStock").value, 10) || 0);
+      const exp = document.getElementById("prodExp").value;
+      const cost = Math.max(0, parseInt(document.getElementById("prodCost").value, 10) || 0);
+      const price = Math.max(0, parseInt(document.getElementById("prodPrice").value, 10) || 0);
+      const batch = document.getElementById("prodBatch").value.trim();
+      const dosage = document.getElementById("prodDosage").value.trim();
+
+      if (!name || price <= 0) {
+        showToast("Isi nama obat dan harga jual dengan benar!");
+        return;
+      }
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === Number(editId));
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], name, cat, unit, stock, exp, cost, price, batch, dosage };
+          showToast("✅ Data obat diperbarui!");
+        }
+      } else {
+        products.unshift({ id: Date.now(), name, cat, unit, stock, exp, cost, price, batch, dosage });
+        showToast("✅ Obat baru ditambahkan!");
+      }
+
+      localStorage.setItem("apt_pos_products", JSON.stringify(products));
+      resetProductForm();
+      renderCatalog();
+      renderManageProducts();
+      renderReports();
+    }
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById("editProdId").value = p.id;
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodCat").value = p.cat;
+      document.getElementById("prodUnit").value = p.unit;
+      document.getElementById("prodStock").value = p.stock;
+      document.getElementById("prodExp").value = p.exp || "";
+      document.getElementById("prodCost").value = p.cost;
+      document.getElementById("prodPrice").value = p.price;
+      document.getElementById("prodBatch").value = p.batch || "";
+      document.getElementById("prodDosage").value = p.dosage || "";
+
+      document.getElementById("formProductTitle").textContent = "✏️ Edit Obat: " + p.name;
+      document.getElementById("btnCancelEdit").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetProductForm() {
+      document.getElementById("editProdId").value = "";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodCat").value = "Obat Bebas";
+      document.getElementById("prodUnit").value = "Strip";
+      document.getElementById("prodStock").value = "20";
+      document.getElementById("prodExp").value = "";
+      document.getElementById("prodCost").value = "";
+      document.getElementById("prodPrice").value = "";
+      document.getElementById("prodBatch").value = "";
+      document.getElementById("prodDosage").value = "";
+
+      document.getElementById("formProductTitle").textContent = "➕ Tambah Obat / Alkes Baru";
+      document.getElementById("btnCancelEdit").classList.add("hidden");
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Hapus obat ini dari daftar inventaris apotek?")) return;
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem("apt_pos_products", JSON.stringify(products));
+      renderCatalog();
+      renderManageProducts();
+      renderReports();
+      showToast("🗑️ Data obat dihapus");
+    }
+    function renderManageProducts() {
+      const container = document.getElementById("manageProductList");
+      if (products.length === 0) {
+        container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.86rem;">Belum ada obat tersimpan.</div>`;
+        return;
+      }
+
+      container.innerHTML = products.map(p => {
+        const margin = p.price - p.cost;
+        const expInfo = checkExpiryStatus(p.exp);
+        return `
+          <div style="background:#F8FAFC; border:1px solid var(--border-line); border-radius:12px; padding:12px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span class="prod-badge">${p.cat} • Stok: ${p.stock} ${p.unit}</span>
+                <div style="font-weight:800; font-size:0.92rem; color:var(--text-main);">${p.name}</div>
+                <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">
+                  Batch: <strong>${p.batch || "-"}</strong> • <span class="exp-tag ${expInfo.cls}" style="margin:0;">${expInfo.label}</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button onclick="editProduct(${p.id})" style="background:var(--med-blue); color:#FFFFFF; border:none; border-radius:8px; padding:6px 10px; font-weight:700; font-size:0.76rem; cursor:pointer;">Edit</button>
+                <button onclick="deleteProduct(${p.id})" style="background:var(--med-coral); color:#FFFFFF; border:none; border-radius:8px; padding:6px 10px; font-weight:700; font-size:0.76rem; cursor:pointer;">Hapus</button>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:8px; padding-top:8px; border-top:1px solid var(--border-line); font-size:0.78rem;">
+              <span style="color:var(--text-muted);">HNA: <strong style="color:var(--med-amber);">${formatRp(p.cost)}</strong></span>
+              <span style="color:var(--text-muted);">HJA: <strong style="color:var(--text-main);">${formatRp(p.price)}</strong></span>
+              <span style="color:var(--text-muted);">Laba: <strong style="color:var(--med-emerald);">+${formatRp(margin)}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    function renderReports() {
+      const totalOmzet = salesHistory.reduce((sum, s) => sum + (s.total || 0), 0);
+      const totalModalSold = salesHistory.reduce((sum, s) => sum + (s.cost || 0), 0);
+      const totalProfit = salesHistory.reduce((sum, s) => sum + (s.profit || 0), 0);
+      const assetStock = products.reduce((sum, p) => sum + ((p.cost || 0) * (p.stock || 0)), 0);
+
+      document.getElementById("kpiOmzet").textContent = formatRp(totalOmzet);
+      document.getElementById("kpiProfit").textContent = formatRp(totalProfit);
+      document.getElementById("kpiModalSold").textContent = formatRp(totalModalSold);
+      document.getElementById("kpiAssetStock").textContent = formatRp(assetStock);
+
+      const historyContainer = document.getElementById("salesHistoryList");
+      if (salesHistory.length === 0) {
+        historyContainer.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.86rem;">Belum ada transaksi penjualan obat tercatat.</div>`;
+        return;
+      }
+
+      historyContainer.innerHTML = salesHistory.map((trx, idx) => {
+        const itemSummary = trx.items.map(i => `${i.name} (${i.qty} ${i.unit})`).join(", ");
+        return `
+          <div style="background:#F8FAFC; border:1px solid var(--border-line); border-radius:12px; padding:12px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong style="color:var(--med-deep); font-size:0.84rem;">${trx.invoice}</strong>
+              <span style="font-size:0.72rem; color:var(--text-muted);">${trx.date}</span>
+            </div>
+            <div style="font-size:0.76rem; color:var(--med-blue); margin-bottom:4px;">Pasien: ${trx.customer} • Resep: ${trx.rxNote}</div>
+            <div style="font-size:0.82rem; color:var(--text-main); margin-bottom:6px;">${itemSummary}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; padding-top:6px; border-top:1px solid var(--border-line);">
+              <span>Total: <strong>${formatRp(trx.total)}</strong> • Laba: <strong style="color:var(--med-emerald);">+${formatRp(trx.profit)}</strong></span>
+              <button onclick="openReceiptModal(salesHistory[${idx}])" style="background:var(--med-primary); color:#FFFFFF; border:none; border-radius:6px; padding:5px 10px; font-weight:700; font-size:0.72rem; cursor:pointer;">
+                Nota &amp; Dosis
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    function exportSalesCSV() {
+      if (salesHistory.length === 0) {
+        showToast("Belum ada data penjualan apotek untuk diexport!");
+        return;
+      }
+
+      let csv = "\uFEFFNo Nota,Tanggal,Pasien,Catatan Resep,Metode Bayar,Rincian Obat & Batch,Subtotal,Diskon,Total Omzet,Total Modal,Laba Bersih\n";
+      salesHistory.forEach(trx => {
+        const itemsText = trx.items.map(i => `${i.name} [${i.qty} ${i.unit}]${i.batch ? " Batch:" + i.batch : ""}`).join(" | ");
+        const row = [
+          `"${trx.invoice}"`,
+          `"${trx.date}"`,
+          `"${trx.customer.replace(/"/g, '""')}"`,
+          `"${(trx.rxNote || "").replace(/"/g, '""')}"`,
+          `"${trx.method}"`,
+          `"${itemsText.replace(/"/g, '""')}"`,
+          trx.subtotal,
+          trx.discount,
+          trx.total,
+          trx.cost,
+          trx.profit
+        ].join(",");
+        csv += row + "\n";
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Laporan-Apotek-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("📥 Laporan CSV Apotek berhasil diunduh!");
+    }
+    function exportBackupJSON() {
+      const backupPayload = {
+        app: "Kasir Apotek & Farmasi Pro",
+        exportedAt: new Date().toISOString(),
+        storeConfig: storeConfig,
+        products: products,
+        salesHistory: salesHistory
+      };
+
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Backup-Apotek-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("💾 Backup database JSON tersimpan!");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.products)) {
+            products = parsed.products;
+            localStorage.setItem("apt_pos_products", JSON.stringify(products));
+          }
+          if (Array.isArray(parsed.salesHistory)) {
+            salesHistory = parsed.salesHistory;
+            localStorage.setItem("apt_pos_sales", JSON.stringify(salesHistory));
+          }
+          if (parsed.storeConfig) {
+            storeConfig = parsed.storeConfig;
+            localStorage.setItem("apt_pos_config", JSON.stringify(storeConfig));
+            loadStoreSettingsUI();
+          }
+
+          renderCatalog();
+          renderManageProducts();
+          renderReports();
+          showToast("✅ Database apotek berhasil dipulihkan!");
+        } catch (err) {
+          showToast("Format file JSON tidak valid!");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllHistory() {
+      if (!confirm("Hapus seluruh riwayat transaksi apotek? (Stok obat tetap aman)")) return;
+      salesHistory = [];
+      localStorage.setItem("apt_pos_sales", JSON.stringify(salesHistory));
+      renderReports();
+      showToast("🗑️ Riwayat transaksi dibersihkan");
+    }
+    function loadStoreSettingsUI() {
+      document.getElementById("headerStoreName").textContent = storeConfig.name;
+      document.getElementById("cfgStoreName").value = storeConfig.name;
+      document.getElementById("cfgStoreAddr").value = storeConfig.addr;
+      document.getElementById("cfgStoreSia").value = storeConfig.sia || "";
+      document.getElementById("cfgStoreWa").value = storeConfig.wa;
+      document.getElementById("cfgStoreFooter").value = storeConfig.footer;
+    }
+
+    function saveStoreSettings() {
+      storeConfig = {
+        name: document.getElementById("cfgStoreName").value.trim() || "APOTEK SEHAT MANDIRI",
+        addr: document.getElementById("cfgStoreAddr").value.trim() || "Alamat Apotek",
+        sia: document.getElementById("cfgStoreSia").value.trim(),
+        wa: document.getElementById("cfgStoreWa").value.trim() || "089602682476",
+        footer: document.getElementById("cfgStoreFooter").value.trim() || "Semoga lekas sembuh."
+      };
+      localStorage.setItem("apt_pos_config", JSON.stringify(storeConfig));
+      loadStoreSettingsUI();
+      showToast("✅ Profil apotek disimpan!");
+    }
+
+    function switchTab(tabName, btnEl) {
+      ["kasir", "produk", "laporan", "pengembang"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add("hidden");
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+
+      if (tabName === "produk") renderManageProducts();
+      if (tabName === "laporan") renderReports();
+    }
+    const APT_AD_CONFIG = {
+      amazonAppKey: "GANTI_DENGAN_AMAZON_APP_KEY_ANDA",
+      amazonBannerSlotId: "GANTI_DENGAN_AMAZON_BANNER_SLOT_ID",
+      admobBannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX",
+      admobInterstitialId: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY"
+    };
+
+    async function initAptAdvertising() {
+      try {
+        if (window.apstag) {
+          window.apstag.init({
+            pubID: APT_AD_CONFIG.amazonAppKey,
+            adServer: "googletag"
+          });
+        }
+      } catch (e) {
+        console.log("Menunggu skrip Amazon Ads:", e);
+      }
+
+      try {
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+          const { AdMob } = window.Capacitor.Plugins;
+          await AdMob.initialize({
+            requestTrackingAuthorization: true,
+            initializeForTesting: false
+          });
+          await AdMob.showBanner({
+            adId: APT_AD_CONFIG.admobBannerId,
+            adSize: "BANNER",
+            position: "BOTTOM_CENTER",
+            margin: 0
+          });
+        }
+      } catch (e) {
+        console.log("Pratinjau web aktif:", e);
+      }
+    }
+    async function triggerInterstitialAd() {
+      try {
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+          const { AdMob } = window.Capacitor.Plugins;
+          await AdMob.prepareInterstitial({
+            adId: APT_AD_CONFIG.admobInterstitialId
+          });
+          await AdMob.showInterstitial();
+        }
+      } catch (e) {
+        console.log("Interstitial dilewati:", e);
+      }
+    }
+    window.addEventListener("DOMContentLoaded", () => {
+      updateNetworkBadge();
+      loadStoreSettingsUI();
+      renderCatalog();
+      renderManageProducts();
+      renderReports();
+      initAptAdvertising();
+    });
+  </script>
+</body>
+</html>
