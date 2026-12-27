@@ -1,6 +1,6 @@
 {
-  "appId": "id.web.apkandroid.kasirapotek",
-  "appName": "Kasir Apotek & Farmasi Pro",
+  "appId": "id.web.apkandroid.kasirapotekklinik",
+  "appName": "Kasir Apotek & Klinik Pro",
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
