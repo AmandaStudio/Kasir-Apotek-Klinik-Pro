@@ -1,4 +1,4 @@
-name: Build Signed Release APK - Kasir Apotek Pro
+name: Build Signed Release APK - Kasir Apotek & Klinik Pro
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  APP_NAME: "Kasir-Apotek-Farmasi-Pro"
+  APP_NAME: "Kasir-Apotek-Klinik-Pro"
   ADMOB_APP_ID: "ca-app-pub-3940256099942544~3347511713"
   KEYSTORE_PASS: "AmandaStudio2026"
   KEY_ALIAS: "amandakey"
@@ -102,7 +102,7 @@ jobs:
       - name: Upload Signed APK & Keystore sebagai Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Kasir-Apotek-Pro-Signed-Release
+          name: Kasir-Apotek-Klinik-Pro-Signed-Release
           path: |
             ${{ env.APP_NAME }}-signed.apk
             release.keystore
