@@ -1,7 +1,7 @@
 {
-  "name": "kasir-apotek-farmasi-pro",
+  "name": "kasir-apotek-klinik-pro",
   "version": "1.0.0",
-  "description": "Aplikasi Kasir Apotek & Farmasi Offline/Online dengan Batch, Expired Date, Cetak Bluetooth 58mm, dan Nota WA",
+  "description": "Aplikasi Kasir Apotek & Klinik Offline/Online dengan Batch, Expired Date, Cetak Bluetooth 58mm, dan Nota WA",
   "main": "www/index.html",
   "scripts": {
     "build": "echo 'Static pharmacy assets ready'"
